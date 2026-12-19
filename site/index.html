@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>订单增长复核</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./rule.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><strong>订单增长复核</strong><span id="version">本地练习版</span></header>
+    <h1>这款商品符合条件吗？</h1>
+    <p>昨日订单 ≥ 100 单，且最近 30 天订单较前 30 天增长 ≥ 27%。增长目标为 30%，允许向下偏差目标值的 10%。</p>
+    <section class="layout">
+      <form novalidate>
+        <p class="note">同一商品、同一平台、同一退款口径，按完整自然日填写。</p>
+        <label>昨日订单<input id="day" type="text" inputmode="numeric" value="101"></label>
+        <label>最近 30 天订单（含昨日）<input id="recent" type="text" inputmode="numeric" value="1301"></label>
+        <label>前 30 天订单<input id="prior" type="text" inputmode="numeric" value="1000"></label>
+        <button type="submit">核对结果</button>
+      </form>
+      <div class="result" aria-live="polite">
+        <h2 id="status">等待核对</h2>
+        <p id="reason">先预测结果，再点击核对。</p>
+        <dl>
+          <dt>昨日订单</dt><dd id="dayResult">—</dd>
+          <dt>30 天增长率</dt><dd id="growthResult">—</dd>
+        </dl>
+        <p class="note">增长率四舍五入到小数点后两位，按显示值判定。前期为零时转人工复核。</p>
+      </div>
+    </section>
+    <footer>单品手工复核 · 本页在浏览器中计算，刷新后重新填写</footer>
+  </main>
+</body>
+</html>

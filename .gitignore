@@ -1,0 +1,10 @@
+dist/
+.DS_Store
+node_modules/
+.env*
+*.log
+*.csv
+*.xlsx
+*.sqlite*
+*.db
+*.pem
