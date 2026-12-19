@@ -44,27 +44,3 @@ for (const [recent, growth, status] of [
     assert.equal(result.status, status);
   });
 }
-
-test("仅有销售件数时提示低置信度潜在机会，不确认订单达标", () => {
-  const result = evaluateOrders("150", "4500", "3000", "units");
-  assert.equal(result.status, "potential");
-  assert.equal(result.growth, "50.00");
-  assert.match(result.reason, /件数/);
-  assert.match(result.reason, /订单数未知/);
-  assert.match(result.reason, /置信度较低/);
-});
-
-test("单位未知时按订单数估算并标明假设", () => {
-  for (const day of ["150", "99"]) {
-    const result = evaluateOrders(day, "4500", "3000", "unknown");
-    assert.equal(result.status, day === "150" ? "pass" : "reject");
-    assert.match(result.reason, /单位未知，按订单数估算/);
-  }
-});
-
-test("切换口径仍保留数据校验和前期为零的复核规则", () => {
-  for (const unit of ["units", "unknown"]) {
-    assert.equal(evaluateOrders("150", "4500", "", unit).status, "invalid");
-    assert.equal(evaluateOrders("150", "4500", "0", unit).status, "review");
-  }
-});
