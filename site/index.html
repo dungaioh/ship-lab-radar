@@ -16,16 +16,23 @@
     <section class="layout">
       <form novalidate>
         <p class="note">同一商品、同一平台、同一退款口径，按完整自然日填写。</p>
-        <label>昨日订单<input id="day" type="text" inputmode="numeric" value="101"></label>
-        <label>最近 30 天订单（含昨日）<input id="recent" type="text" inputmode="numeric" value="1301"></label>
-        <label>前 30 天订单<input id="prior" type="text" inputmode="numeric" value="1000"></label>
+        <label>数据单位
+          <select id="unit">
+            <option value="orders">订单数（单）</option>
+            <option value="units">销售件数（件）</option>
+            <option value="unknown">单位未知（按订单数估算）</option>
+          </select>
+        </label>
+        <label>昨日数量<input id="day" type="text" inputmode="numeric" value="101"></label>
+        <label>最近 30 天合计（含昨日）<input id="recent" type="text" inputmode="numeric" value="1301"></label>
+        <label>前 30 天合计<input id="prior" type="text" inputmode="numeric" value="1000"></label>
         <button type="submit">核对结果</button>
       </form>
       <div class="result" aria-live="polite">
         <h2 id="status">等待核对</h2>
         <p id="reason">先预测结果，再点击核对。</p>
         <dl>
-          <dt>昨日订单</dt><dd id="dayResult">—</dd>
+          <dt>昨日数量</dt><dd id="dayResult">—</dd>
           <dt>30 天增长率</dt><dd id="growthResult">—</dd>
         </dl>
         <p class="note">增长率四舍五入到小数点后两位，按显示值判定。前期为零时转人工复核。</p>
